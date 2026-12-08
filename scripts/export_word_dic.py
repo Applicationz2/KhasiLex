@@ -1,9 +1,13 @@
 from __future__ import annotations
 from pathlib import Path
 import argparse
-from linguistics.wordlist import build_verified_words
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from linguistics.wordlist import build_verified_words
 OUT = ROOT / "dictionaries/microsoft-word/Khasi.dic"
 
 def build_words(include_unverified: bool = False, src: Path | None = None) -> list[str]:
