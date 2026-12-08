@@ -1,9 +1,13 @@
 from __future__ import annotations
 from pathlib import Path
 import argparse
-from scripts.export_word_dic import build_words
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.export_word_dic import build_words
 HUNSPELL_DIC = ROOT / "dictionaries/hunspell/kha_IN.dic"
 HUNSPELL_AFF = ROOT / "dictionaries/hunspell/kha_IN.aff"
 
