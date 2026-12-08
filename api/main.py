@@ -13,6 +13,7 @@ from api.multilingual import resolve_equivalent, is_bcp47_like
 from api.runtime import docs_enabled, environment, is_production, production_guard
 from linguistics.phrase_matcher import match_phrases
 from linguistics.tokenizer import tokenize, detect_adjacent_reduplication
+from linguistics.spellcheck import check_text
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "data/master/khasi_lexicon.csv"
@@ -214,6 +215,12 @@ def analyze(req: TextRequest):
         "reduplications": detect_adjacent_reduplication(req.text),
         "lexicalized_phrase_matches": phrase_matches,
     }
+
+
+@app.post("/api/v1/spellcheck")
+def spellcheck_api(req: TextRequest):
+    """Classify words against verified Khasi data; unknown does not mean misspelled."""
+    return check_text(req.text)
 
 
 @app.post("/api/v1/normalize")
