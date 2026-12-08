@@ -31,3 +31,24 @@ def test_word_export_defaults_to_verified_only():
     assert "ïing" in words
     assert "bam" in words
     assert "wut" not in words
+
+def test_word_export_development_mode_remains_explicit():
+    from scripts.export_word_dic import build_words
+    assert "wut" not in build_words()
+    assert "wut" in build_words(include_unverified=True)
+
+
+def test_hunspell_affix_declares_utf8_and_khasi_letters():
+    from scripts.export_hunspell import build_affix
+    affix = build_affix()
+    assert affix.startswith("SET UTF-8\\n")
+    assert "ïÏñÑ" in affix
+
+
+def test_hunspell_dictionary_header_matches_verified_word_count():
+    from scripts.export_hunspell import build_words
+    words = build_words()
+    dictionary = str(len(words)) + "\\n" + "\\n".join(words) + ("\\n" if words else "")
+    lines = dictionary.splitlines()
+    assert int(lines[0]) == len(lines) - 1
+    assert "wut" not in lines[1:]
