@@ -25,8 +25,9 @@ def test_spellcheck_uses_verified_only_corpus_in_production(monkeypatch):
     data = client.post("/api/v1/spellcheck", json={"text": "ïing"}).json()
     assert data["corpus_size"] >= 100
 
-def test_word_export_refuses_unverified_forms():
-    import pytest
+def test_word_export_defaults_to_verified_only():
     from scripts.export_word_dic import build_words
-    with pytest.raises(ValueError):
-        build_words(include_unverified=True)
+    words = build_words()
+    assert "ïing" in words
+    assert "bam" in words
+    assert "wut" not in words
