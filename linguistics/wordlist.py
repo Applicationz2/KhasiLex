@@ -9,12 +9,12 @@ DEFAULT_SOURCE = ROOT / "data/master/khasi_lexicon.csv"
 def normalize_form(value: str) -> str:
     return unicodedata.normalize("NFC", (value or "").strip()).casefold()
 
-def build_verified_words(src: Path = DEFAULT_SOURCE) -> list[str]:
+def build_verified_words(src: Path = DEFAULT_SOURCE, include_unverified: bool = False) -> list[str]:
     """Return deterministic single-token forms from verified records only."""
     by_key: dict[str, str] = {}
     with src.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if row.get("verification_status") != "verified":
+            if not include_unverified and row.get("verification_status") != "verified":
                 continue
             for field in ("headword", "variants", "inflections", "base_form"):
                 value = row.get(field) or ""
