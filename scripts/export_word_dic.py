@@ -17,7 +17,8 @@ def main() -> None:
     words = build_words(include_unverified=args.include_unverified)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("\n".join(words) + ("\n" if words else ""), encoding="utf-8")
-    print(f"Wrote {len(words)} verified single-token words to {args.output}")
+    mode = "all review states (development only)" if args.include_unverified else "verified-only"
+    print(f"Wrote {len(words)} single-token words ({mode}) to {args.output}")
 
 if __name__ == "__main__":
     main()
