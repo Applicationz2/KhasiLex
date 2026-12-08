@@ -10,7 +10,7 @@ def normalize_form(value: str) -> str:
     return unicodedata.normalize("NFC", (value or "").strip()).casefold()
 
 def build_verified_words(src: Path = DEFAULT_SOURCE, include_unverified: bool = False) -> list[str]:
-    """Return deterministic single-token forms from verified records only."""
+    """Return deterministic single-token forms; include review states only on explicit request."""
     by_key: dict[str, str] = {}
     with src.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
