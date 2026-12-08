@@ -14,9 +14,9 @@ def test_unknown_word_is_not_labelled_misspelled():
     assert "misspelled" not in token["status"]
 
 def test_spellcheck_preserves_unicode_surface_and_offsets():
-    text = "i\\u0308ing n\\u0303"
+    text = "i\u0308ing n\u0303"
     tokens = client.post("/api/v1/spellcheck", json={"text": text}).json()["tokens"]
-    assert [item["surface"] for item in tokens] == ["i\\u0308ing", "n\\u0303"]
+    assert [item["surface"] for item in tokens] == ["i\u0308ing", "n\u0303"]
     assert text[tokens[0]["start"]:tokens[0]["end"]] == tokens[0]["surface"]
     assert tokens[0]["normalized"] == "ïing"
 
@@ -41,14 +41,14 @@ def test_word_export_development_mode_remains_explicit():
 def test_hunspell_affix_declares_utf8_and_khasi_letters():
     from scripts.export_hunspell import build_affix
     affix = build_affix()
-    assert affix.startswith("SET UTF-8\\n")
+    assert affix.startswith("SET UTF-8\n")
     assert "ïÏñÑ" in affix
 
 
 def test_hunspell_dictionary_header_matches_verified_word_count():
     from scripts.export_hunspell import build_words
     words = build_words()
-    dictionary = str(len(words)) + "\\n" + "\\n".join(words) + ("\\n" if words else "")
+    dictionary = str(len(words)) + "\n" + "\n".join(words) + ("\n" if words else "")
     lines = dictionary.splitlines()
     assert int(lines[0]) == len(lines) - 1
     assert "wut" not in lines[1:]
