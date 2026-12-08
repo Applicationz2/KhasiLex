@@ -14,9 +14,9 @@ def test_unknown_word_is_not_labelled_misspelled():
     assert "misspelled" not in token["status"]
 
 def test_spellcheck_preserves_unicode_surface_and_offsets():
-    text = "i\u0308ing n\u0303"
+    text = "i\\u0308ing n\\u0303"
     tokens = client.post("/api/v1/spellcheck", json={"text": text}).json()["tokens"]
-    assert [item["surface"] for item in tokens] == ["i\u0308ing", "n\u0303"]
+    assert [item["surface"] for item in tokens] == ["i\\u0308ing", "n\\u0303"]
     assert text[tokens[0]["start"]:tokens[0]["end"]] == tokens[0]["surface"]
     assert tokens[0]["normalized"] == "ïing"
 
